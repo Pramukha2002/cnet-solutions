@@ -1,0 +1,288 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="theme-color" content="#0b5cff">
+  <meta name="description" content="CNET Solutions professional IT service checklist.">
+  <title>CNET Solutions | Service Checklist</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <main class="app-shell">
+    <header class="topbar">
+      <div class="brand">
+        <div class="brand-mark"><img src="cnet-logo.png" alt="CNET Solutions logo"></div>
+        <div>
+          <h1>CNET Solutions</h1>
+          <p>IT Support • Computer Services • Networking</p>
+        </div>
+      </div>
+      <div class="header-contact">
+        <span class="status-dot"></span>
+        <span>Professional Service</span>
+      </div>
+    </header>
+
+    <section class="hero">
+      <div>
+        <span class="eyebrow">SERVICE MANAGEMENT</span>
+        <h2>Service Checklist</h2>
+        <p>Record the customer, device and completed service details, then send a professional summary directly to the customer's email.</p>
+      </div>
+      <div class="hero-badge"><span>01</span><small>Service<br>Record</small></div>
+    </section>
+
+    <div class="progress-wrap" aria-label="Form progress">
+      <div class="progress-meta"><span>Form completion</span><strong id="progressText">0%</strong></div>
+      <div class="progress-track"><div class="progress-bar" id="progressBar"></div></div>
+    </div>
+
+    <form id="serviceForm" novalidate>
+      <section class="card">
+        <div class="section-heading">
+          <div class="section-icon blue">01</div>
+          <div><h3>Customer Details</h3><p>Enter the customer's contact information.</p></div>
+        </div>
+        <div class="form-grid">
+          <div class="input-group full">
+            <label for="customerName">Customer Name <span>*</span></label>
+            <input type="text" id="customerName" placeholder="e.g. John Perera" autocomplete="name" required>
+          </div>
+          <div class="input-group">
+            <label for="customerPhone">Contact Number <span>*</span></label>
+            <input type="tel" id="customerPhone" placeholder="07X XXX XXXX" inputmode="tel" autocomplete="tel" required>
+          </div>
+          <div class="input-group">
+            <label for="customerEmail">Customer Email <span>*</span></label>
+            <input type="email" id="customerEmail" placeholder="customer@example.com" inputmode="email" autocomplete="email" required>
+          </div>
+          <div class="input-group">
+            <label for="serviceDate">Service Date <span>*</span></label>
+            <input type="date" id="serviceDate" required>
+          </div>
+        </div>
+      </section>
+
+      <section class="card">
+        <div class="section-heading">
+          <div class="section-icon purple">02</div>
+          <div><h3>Device Details</h3><p>Identify the equipment being serviced.</p></div>
+        </div>
+        <div class="form-grid">
+          <div class="input-group">
+            <label for="deviceType">Device Type</label>
+            <select id="deviceType"><option>Desktop PC</option><option>Laptop</option><option>All-in-One PC</option><option>Printer</option><option>Network Device</option><option>Other</option></select>
+          </div>
+          <div class="input-group">
+            <label for="os">Operating System</label>
+            <select id="os"><option>Windows 11</option><option>Windows 10</option><option>Windows 7</option><option>Linux</option><option>macOS</option><option>Other</option></select>
+          </div>
+          <div class="input-group">
+            <label for="model">Brand / Model</label>
+            <input type="text" id="model" placeholder="Dell Latitude 5420">
+          </div>
+          <div class="input-group">
+            <label for="serial">Serial Number</label>
+            <input type="text" id="serial" placeholder="Enter serial number">
+          </div>
+        </div>
+      </section>
+
+      <section class="card">
+        <div class="section-heading">
+          <div class="section-icon green">03</div>
+          <div><h3>Service Checklist</h3><p>Select every service completed on the device.</p></div>
+        </div>
+        <div class="check-grid" id="serviceChecklist">
+          <label class="check-item"><input type="checkbox" value="Hardware Inspection"><span class="custom-check">✓</span><span>Hardware Inspection</span></label>
+          <label class="check-item"><input type="checkbox" value="PC Cleaning"><span class="custom-check">✓</span><span>PC Cleaning</span></label>
+          <label class="check-item"><input type="checkbox" value="Windows Installation"><span class="custom-check">✓</span><span>Windows Installation</span></label>
+          <label class="check-item"><input type="checkbox" value="Driver Installation"><span class="custom-check">✓</span><span>Driver Installation</span></label>
+          <label class="check-item"><input type="checkbox" value="Software Installation"><span class="custom-check">✓</span><span>Software Installation</span></label>
+          <label class="check-item"><input type="checkbox" value="Virus / Malware Check"><span class="custom-check">✓</span><span>Virus / Malware Check</span></label>
+          <label class="check-item"><input type="checkbox" value="Windows Update"><span class="custom-check">✓</span><span>Windows Update</span></label>
+          <label class="check-item"><input type="checkbox" value="Network Configuration"><span class="custom-check">✓</span><span>Network Configuration</span></label>
+          <label class="check-item"><input type="checkbox" value="Printer Setup"><span class="custom-check">✓</span><span>Printer Setup</span></label>
+          <label class="check-item"><input type="checkbox" value="Performance Optimization"><span class="custom-check">✓</span><span>Performance Optimization</span></label>
+          <label class="check-item"><input type="checkbox" value="Data Backup"><span class="custom-check">✓</span><span>Data Backup</span></label>
+          <label class="check-item"><input type="checkbox" value="Final Testing"><span class="custom-check">✓</span><span>Final Testing</span></label>
+        </div>
+        <div class="selection-info"><span id="selectedCount">0 services selected</span><button type="button" id="clearServices">Clear selection</button></div>
+      </section>
+
+      <section class="card">
+        <div class="section-heading">
+          <div class="section-icon orange">04</div>
+          <div><h3>Service Notes</h3><p>Add reported issues, work performed or recommendations.</p></div>
+        </div>
+        <div class="input-group">
+          <label for="serviceNotes">Notes</label>
+          <textarea id="serviceNotes" maxlength="1000" placeholder="Describe the issue, work completed, parts replaced, recommendations, or other details..."></textarea>
+          <div class="char-count"><span id="charCount">0</span>/1000</div>
+        </div>
+      </section>
+
+      <div class="form-actions">
+        <button type="button" class="secondary-btn" id="resetForm">Reset</button>
+        <button type="submit" class="email-btn"><span class="email-symbol">✉</span><span>Send via Email</span><strong>→</strong></button>
+      </div>
+      <p class="form-hint" id="formMessage" role="status"></p>
+    </form>
+
+    <footer>
+      <div><strong>CNET Solutions</strong><span>Reliable IT support for homes & businesses.</span></div>
+      <a href="tel:0759212775">075 921 2775</a>
+    </footer>
+  </main>
+  <script src="script.js"></script>
+</body>
+</html>
+
+const BUSINESS_EMAIL = "pramukhasri20@gmail.com";
+const form = document.getElementById("serviceForm");
+const dateInput = document.getElementById("serviceDate");
+const notes = document.getElementById("serviceNotes");
+const progressBar = document.getElementById("progressBar");
+const progressText = document.getElementById("progressText");
+const selectedCount = document.getElementById("selectedCount");
+const formMessage = document.getElementById("formMessage");
+const checkboxes = [...document.querySelectorAll('#serviceChecklist input[type="checkbox"]')];
+
+// Default to today's date.
+dateInput.value = new Date().toISOString().split("T")[0];
+
+function updateProgress() {
+  const required = [
+    document.getElementById("customerName"),
+    document.getElementById("customerPhone"),
+    document.getElementById("customerEmail"),
+    dateInput
+  ];
+  const requiredDone = required.filter(el => el.value.trim()).length;
+  const serviceDone = checkboxes.some(cb => cb.checked) ? 1 : 0;
+  const notesDone = notes.value.trim() ? 1 : 0;
+  const percent = Math.round(((requiredDone + serviceDone + notesDone) / 6) * 100);
+  progressBar.style.width = `${percent}%`;
+  progressText.textContent = `${percent}%`;
+  const count = checkboxes.filter(cb => cb.checked).length;
+  selectedCount.textContent = `${count} service${count === 1 ? "" : "s"} selected`;
+}
+
+function cleanPhone(value) {
+  return value.replace(/\D/g, "");
+}
+
+function isValidEmail(value) {
+  return /^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(value);
+}
+
+function showMessage(text, success = false) {
+  formMessage.textContent = text;
+  formMessage.className = `form-hint${success ? " success" : ""}`;
+}
+
+document.querySelectorAll("input, select, textarea").forEach(el => el.addEventListener("input", updateProgress));
+document.querySelectorAll("select").forEach(el => el.addEventListener("change", updateProgress));
+checkboxes.forEach(cb => cb.addEventListener("change", updateProgress));
+
+notes.addEventListener("input", () => {
+  document.getElementById("charCount").textContent = notes.value.length;
+});
+
+document.getElementById("clearServices").addEventListener("click", () => {
+  checkboxes.forEach(cb => cb.checked = false);
+  updateProgress();
+});
+
+document.getElementById("resetForm").addEventListener("click", () => {
+  form.reset();
+  dateInput.value = new Date().toISOString().split("T")[0];
+  document.getElementById("charCount").textContent = "0";
+  showMessage("");
+  updateProgress();
+});
+
+form.addEventListener("submit", event => {
+  event.preventDefault();
+  showMessage("");
+
+  if (!form.checkValidity()) {
+    form.reportValidity();
+    showMessage("Please complete the required customer details.");
+    return;
+  }
+
+  const customerName = document.getElementById("customerName").value.trim();
+  const customerPhone = document.getElementById("customerPhone").value.trim();
+  const customerEmail = document.getElementById("customerEmail").value.trim();
+  const phoneDigits = cleanPhone(customerPhone);
+  const serviceDate = dateInput.value;
+  const deviceType = document.getElementById("deviceType").value;
+  const model = document.getElementById("model").value.trim() || "Not provided";
+  const serial = document.getElementById("serial").value.trim() || "Not provided";
+  const os = document.getElementById("os").value;
+  const services = checkboxes.filter(cb => cb.checked).map(cb => cb.value);
+  const serviceNotes = notes.value.trim() || "No additional notes";
+
+  if (services.length === 0) {
+    showMessage("Please select at least one completed service.");
+    document.getElementById("serviceChecklist").scrollIntoView({ behavior: "smooth", block: "center" });
+    return;
+  }
+
+  if (phoneDigits.length < 9) {
+    showMessage("Please enter a valid contact number.");
+    document.getElementById("customerPhone").focus();
+    return;
+  }
+
+  if (!isValidEmail(customerEmail)) {
+    showMessage("Please enter a valid customer email address.");
+    document.getElementById("customerEmail").focus();
+    return;
+  }
+
+  const subject = `CNET Solutions - Service Checklist for ${customerName}`;
+
+  const body = [
+    "CNET SOLUTIONS",
+    "SERVICE CHECKLIST",
+    "------------------------------",
+    "",
+    "CUSTOMER DETAILS",
+    `Name: ${customerName}`,
+    `Contact: ${customerPhone}`,
+    `Email: ${customerEmail}`,
+    `Service Date: ${serviceDate}`,
+    "",
+    "DEVICE DETAILS",
+    `Device: ${deviceType}`,
+    `Brand / Model: ${model}`,
+    `Serial Number: ${serial}`,
+    `Operating System: ${os}`,
+    "",
+    "COMPLETED SERVICES",
+    ...services.map(service => `- ${service}`),
+    "",
+    "SERVICE NOTES",
+    serviceNotes,
+    "",
+    "------------------------------",
+    "CNET Solutions",
+    "IT Support - Computer Services - Networking",
+    "075 921 2775"
+  ].join("\n");
+
+  const mailtoURL = `mailto:${encodeURIComponent(customerEmail)}?cc=${encodeURIComponent(BUSINESS_EMAIL)}&subject=${encodeURIComponent(subject)}&body=${encodeURIComponent(body)}`;
+  window.location.href = mailtoURL;
+  showMessage("Checklist prepared successfully. Your email app has been opened.", true);
+});
+
+updateProgress();
+
+:root{--navy:#081a33;--blue:#0b5cff;--blue2:#0a75ff;--text:#122033;--muted:#6b7788;--line:#e4e9f0;--bg:#f4f7fb;--white:#fff;--green:#16a36a;--purple:#7357e8;--orange:#ee8b2f;--shadow:0 16px 45px rgba(20,39,70,.08)}
+*{box-sizing:border-box}html{scroll-behavior:smooth}body{margin:0;background:radial-gradient(circle at 10% 0%,#eaf2ff 0,transparent 32%),var(--bg);font-family:Inter,system-ui,-apple-system,BlinkMacSystemFont,"Segoe UI",sans-serif;color:var(--text);line-height:1.5}.app-shell{width:min(100% - 28px,980px);margin:28px auto 40px}.topbar{background:linear-gradient(135deg,#071a33,#0d2d55);color:#fff;border-radius:20px;padding:19px 22px;display:flex;align-items:center;justify-content:space-between;box-shadow:0 15px 35px rgba(5,24,49,.18)}.brand{display:flex;align-items:center;gap:14px}.brand-mark{width:56px;height:56px;border-radius:15px;background:#fff;display:grid;place-items:center;overflow:hidden}.brand-mark img{width:100%;height:100%;object-fit:contain}.brand h1{font-size:20px;margin:0;font-weight:800;letter-spacing:-.4px}.brand p{margin:3px 0 0;font-size:11px;color:#b8c7dc}.header-contact{font-size:11px;font-weight:700;display:flex;align-items:center;gap:7px;color:#d9e6f7}.status-dot{width:8px;height:8px;border-radius:50%;background:#36d38a;box-shadow:0 0 0 4px rgba(54,211,138,.12)}.hero{display:flex;justify-content:space-between;align-items:center;padding:42px 8px 27px}.eyebrow{font-size:10px;letter-spacing:1.7px;font-weight:800;color:var(--blue)}.hero h2{font-size:36px;letter-spacing:-1.5px;margin:7px 0 5px}.hero p{max-width:650px;color:var(--muted);font-size:13px;margin:0}.hero-badge{height:74px;width:74px;border:1px solid #dce5f1;border-radius:18px;background:#fff;display:flex;align-items:center;justify-content:center;gap:6px;box-shadow:0 8px 25px rgba(20,39,70,.05)}.hero-badge span{font-size:25px;font-weight:800;color:var(--blue)}.hero-badge small{font-size:8px;line-height:1.25;text-transform:uppercase;color:var(--muted);font-weight:800}.progress-wrap{margin-bottom:15px}.progress-meta{display:flex;justify-content:space-between;font-size:10px;color:var(--muted);margin:0 3px 6px}.progress-meta strong{color:var(--blue)}.progress-track{height:5px;border-radius:10px;background:#dfe7f1;overflow:hidden}.progress-bar{height:100%;width:0;background:linear-gradient(90deg,var(--blue),#36a1ff);transition:width .3s ease}.card{background:rgba(255,255,255,.96);border:1px solid var(--line);border-radius:18px;padding:25px;margin:14px 0;box-shadow:var(--shadow)}.section-heading{display:flex;align-items:center;gap:13px;margin-bottom:21px}.section-icon{width:38px;height:38px;border-radius:12px;display:grid;place-items:center;color:#fff;font-size:10px;font-weight:800}.section-icon.blue{background:linear-gradient(135deg,#0b5cff,#3b8cff)}.section-icon.purple{background:linear-gradient(135deg,#7357e8,#9a7ff3)}.section-icon.green{background:linear-gradient(135deg,#0b9e65,#35c88c)}.section-icon.orange{background:linear-gradient(135deg,#ed8224,#f3aa52)}.section-heading h3{margin:0;font-size:16px;letter-spacing:-.3px}.section-heading p{margin:2px 0 0;color:var(--muted);font-size:11px}.form-grid{display:grid;grid-template-columns:1fr 1fr;gap:17px}.input-group.full{grid-column:1/-1}.input-group{position:relative}.input-group label{display:block;font-size:11px;font-weight:700;color:#445268;margin:0 0 7px}.input-group label span{color:#e14c58}.input-group input,.input-group select,.input-group textarea{width:100%;border:1px solid #dce3eb;background:#fbfcfe;color:var(--text);font:inherit;font-size:12px;border-radius:10px;padding:12px 13px;outline:none;transition:.2s}.input-group input,.input-group select{height:44px}.input-group textarea{min-height:125px;resize:vertical}.input-group input:focus,.input-group select:focus,.input-group textarea:focus{border-color:#74a4ff;background:#fff;box-shadow:0 0 0 4px rgba(11,92,255,.08)}.check-grid{display:grid;grid-template-columns:repeat(2,1fr);gap:9px}.check-item{position:relative;display:flex;align-items:center;gap:10px;padding:12px;border:1px solid #e5eaf1;border-radius:10px;cursor:pointer;font-size:11px;font-weight:600;transition:.18s;background:#fcfdff}.check-item:hover{border-color:#b8cdf4;transform:translateY(-1px)}.check-item input{position:absolute;opacity:0;pointer-events:none}.custom-check{width:19px;height:19px;border:1.5px solid #cbd4df;border-radius:6px;display:grid;place-items:center;color:transparent;font-size:11px;font-weight:900;transition:.18s;flex:none}.check-item:has(input:checked){border-color:#8eb2ff;background:#f4f8ff;color:#0b52c9}.check-item:has(input:checked) .custom-check{background:var(--blue);border-color:var(--blue);color:#fff}.selection-info{display:flex;justify-content:space-between;align-items:center;margin-top:13px;font-size:10px;color:var(--muted)}.selection-info button{border:0;background:none;color:var(--blue);font:inherit;font-weight:700;cursor:pointer;padding:3px}.char-count{text-align:right;color:#9aa5b3;font-size:9px;margin-top:4px}.form-actions{display:grid;grid-template-columns:130px 1fr;gap:12px;margin-top:18px}.secondary-btn,.email-btn{border:0;border-radius:12px;height:52px;font:inherit;font-size:12px;font-weight:800;cursor:pointer;transition:.2s}.secondary-btn{background:#fff;border:1px solid #dce3eb;color:#526074}.secondary-btn:hover{background:#f8fafc}.email-btn{display:flex;align-items:center;justify-content:center;gap:10px;background:linear-gradient(135deg,#0b5cff,#3b8cff);color:#fff;box-shadow:0 12px 25px rgba(11,92,255,.2)}.email-btn:hover{transform:translateY(-1px);box-shadow:0 15px 30px rgba(11,92,255,.26)}.email-btn strong{margin-left:auto;margin-right:17px;font-size:20px}.email-symbol{font-size:18px}.form-hint{text-align:center;min-height:18px;font-size:10px;font-weight:600;color:#d84b58;margin:9px 0}.form-hint.success{color:#149160}footer{margin-top:16px;padding:18px 21px;border-radius:16px;background:var(--navy);color:#fff;display:flex;justify-content:space-between;align-items:center;gap:15px}footer div{display:flex;align-items:center;gap:13px}footer strong{font-size:12px}footer span{font-size:10px;color:#aebed4}footer a{color:#fff;text-decoration:none;font-size:11px;font-weight:800}button:focus-visible,a:focus-visible,input:focus-visible,select:focus-visible,textarea:focus-visible{outline:3px solid rgba(11,92,255,.22);outline-offset:2px}@media(max-width:650px){.app-shell{width:min(100% - 16px,980px);margin-top:10px}.topbar{border-radius:15px;padding:14px}.brand-mark{width:47px;height:47px;border-radius:12px}.brand h1{font-size:16px}.brand p{font-size:9px}.header-contact{display:none}.hero{padding:30px 4px 22px}.hero h2{font-size:29px}.hero p{font-size:12px}.hero-badge{width:62px;height:62px}.card{padding:18px;border-radius:15px}.form-grid,.check-grid{grid-template-columns:1fr}.input-group.full{grid-column:auto}.form-actions{grid-template-columns:1fr 2fr}footer{align-items:flex-start;flex-direction:column}footer div{align-items:flex-start;flex-direction:column;gap:3px}.section-heading{margin-bottom:17px}}
